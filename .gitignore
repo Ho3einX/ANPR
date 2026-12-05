@@ -1,0 +1,27 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# downloaded models (fetched on first run / by install scripts)
+models/
+*.pt
+*.onnx
+*.pth
+
+# runtime data: database, backups, images, uploads, videos
+data/
+config.json
+*.db
+*.db-wal
+*.db-shm
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# test artefacts
+tests/output/
+reports/*.mp4

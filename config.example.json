@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "device": "auto",
+  "vehicle_model": "yolov8n.pt",
+  "vehicle_conf": 0.35,
+  "plate_detector": "auto",
+  "plate_conf": 0.25,
+  "ocr_languages": ["en"],
+  "processing_fps": 8,
+  "frame_skip": 0,
+  "max_cameras": 4,
+  "queue_size": 2,
+  "ocr_reads_per_track": 6,
+  "ocr_min_confidence": 0.55,
+  "vote_min_agreement": 0.6,
+  "require_format_match": true,
+  "plate_patterns": [
+    {"name": "uk", "regex": "^[A-Z]{2}[0-9]{2}[A-Z]{3}$"},
+    {"name": "eu_generic", "regex": "^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]{5,8}$"},
+    {"name": "us_generic", "regex": "^(?=.*[0-9])[A-Z0-9]{5,8}$"}
+  ],
+  "track_lost_seconds": 2.0,
+  "speed_limit_kmh": 50,
+  "backup_interval_hours": 24,
+  "backup_keep": 7
+}
