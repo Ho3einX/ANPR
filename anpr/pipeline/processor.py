@@ -188,6 +188,7 @@ class CameraProcessor:
         self.stats["events"] += 1
         self.emit({"type": "event", "camera_id": self.cam_id, "camera_name": self.cam.get("name"),
                    "event": row, "plate_provisional": (st.provisional or {}).get("text"),
+                   "plate_needs_review": bool((st.provisional or {}).get("needs_review", True)),
                    "vehicle_image": images.get("vehicle_image")})
 
     def _speed_for(self, st: TrackState) -> dict | None:

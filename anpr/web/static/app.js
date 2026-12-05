@@ -70,8 +70,9 @@ function addEventItem(msg) {
   if (ul.firstElementChild && ul.firstElementChild.classList.contains("muted")) ul.innerHTML = "";
   const li = document.createElement("li");
   const plate = ev.plate || msg.plate_provisional;
+  const review = ev.needs_review != null ? !!ev.needs_review : (msg.plate_needs_review != null ? msg.plate_needs_review : true);
   li.innerHTML = `${msg.vehicle_image ? `<img src="${img(msg.vehicle_image)}">` : ""}
-    <div><span class="tag ${ev.type}">${ev.type}</span> ${plateHtml(plate, !ev.plate)}
+    <div><span class="tag ${ev.type}">${ev.type}</span> ${plateHtml(plate, review)}
     <div class="t">${esc(msg.camera_name || "cam " + ev.camera_id)} · #${ev.track_id} ${esc(ev.category || "")} · ${fmtTime(ev.ts)}</div></div>`;
   ul.prepend(li); while (ul.children.length > 40) ul.lastChild.remove();
   loadInside();
@@ -145,7 +146,12 @@ function fillCameraSelects() {
   const live = $("#live-camera");
   live.innerHTML = opts || `<option value="">No cameras</option>`;
   if (state.liveCam && state.cameras.some((c) => c.id === state.liveCam)) live.value = state.liveCam;
-  else if (state.cameras.length) { state.liveCam = state.cameras[0].id; live.value = state.liveCam; }
+  else if (state.cameras.length) {
+    // prefer a camera that is analysing, then one that is connected
+    const pick = state.cameras.find((c) => c.status && c.status.processing)
+      || state.cameras.find((c) => c.status && c.status.state === "connected") || state.cameras[0];
+    state.liveCam = pick.id; live.value = state.liveCam;
+  }
   setLiveCam(state.liveCam, true);
   const rf = $("#rec-filters [name=camera_id]"), cur = rf.value;
   rf.innerHTML = `<option value="">All cameras</option>` + opts; rf.value = cur;

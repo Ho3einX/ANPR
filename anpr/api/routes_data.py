@@ -81,7 +81,7 @@ def patch_record(rec_id: int, body: RecordPatch, request: Request):
 @router.get("/events/recent")
 def recent_events(request: Request, limit: int = 30, camera_id: int | None = None):
     st = S(request)
-    q = "SELECT e.*, c.name camera_name, r.vehicle_image, r.plate_image FROM events e " \
+    q = "SELECT e.*, c.name camera_name, r.vehicle_image, r.plate_image, r.needs_review FROM events e " \
         "LEFT JOIN cameras c ON c.id=e.camera_id LEFT JOIN records r ON r.id=e.record_id"
     p: tuple = ()
     if camera_id:

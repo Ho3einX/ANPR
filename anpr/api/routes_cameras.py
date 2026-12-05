@@ -261,8 +261,10 @@ async def mjpeg(cam_id: int, request: Request):
                 await asyncio.sleep(0.5)
                 continue
             new_seq, jpg = await asyncio.to_thread(w.wait_jpeg, seq, 1.0)
-            if jpg is None or new_seq == seq:
+            if jpg is None:
                 continue
+            # Browsers render an MJPEG part only when the next boundary arrives, so the
+            # last frame is re-sent about once a second when the source is paused/finished.
             seq = new_seq
             yield b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: " + str(len(jpg)).encode() + \
                 b"\r\n\r\n" + jpg + b"\r\n"

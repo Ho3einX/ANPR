@@ -108,6 +108,10 @@ class ClassicalPlateDetector(PlateDetector):
                 x, y, w, h = cv2.boundingRect(c)
                 if h == 0:
                     continue
+                # the response covers the character band; grow it to the plate border
+                py, px = int(h * 0.35), int(w * 0.05)
+                x, y = max(0, x - px), max(0, y - py)
+                w, h = min(W - x, w + 2 * px), min(H - y, h + 2 * py)
                 ar = w / h
                 if not (self.min_aspect <= ar <= self.max_aspect):
                     continue
