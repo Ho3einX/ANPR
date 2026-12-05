@@ -246,7 +246,8 @@ class Database:
             p.append(int(review))
         w = ("WHERE " + " AND ".join(where)) if where else ""
         total = self.one(f"SELECT COUNT(*) n FROM records r {w}", tuple(p))["n"]
-        rows = self.query(f"SELECT r.*, c.name camera_name FROM records r LEFT JOIN cameras c ON c.id=r.camera_id {w}"
+        rows = self.query(f"SELECT r.*, c.name camera_name FROM records r "
+                          f"LEFT JOIN cameras c ON c.id=COALESCE(r.camera_id, r.exit_camera_id) {w}"
                           " ORDER BY COALESCE(r.exit_ts, r.entry_ts) DESC LIMIT ? OFFSET ?", (*p, limit, offset))
         return {"total": total, "items": rows}
 

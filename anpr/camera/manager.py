@@ -126,8 +126,9 @@ class CameraWorker:
                 self.error = None
             src_fps = self.source.fps or 25.0
             if self.live:
-                fr = self.source.read()
-                if fr is None:
+                # grab every frame (keeps the stream drained / latency low) but only
+                # convert the frames we actually preview or analyse
+                if not self.source.grab():
                     if self.source.is_file and self.source.ended:
                         break
                     self.state = "reconnecting"
@@ -136,18 +137,24 @@ class CameraWorker:
                 if self.source.is_file:  # realtime pacing for files
                     time.sleep(1.0 / src_fps)
                 self._count_in()
-                self.latest_raw = fr.image
                 now = time.time()
                 if not self.processing.is_set():
                     # connected, not analysing: plain preview at <= 10 fps
                     if now - getattr(self, "_last_prev", 0) >= 0.1:
-                        self._last_prev = now
-                        self._publish(fr.image)
+                        fr = self.source.retrieve()
+                        if fr is not None:
+                            self._last_prev = now
+                            self.latest_raw = fr.image
+                            self._publish(fr.image)
                     continue
                 # throttle to processing fps: only enqueue frames at the target interval
                 if now - getattr(self, "_last_enq", 0) < 1.0 / self.fps:
                     continue
+                fr = self.source.retrieve()
+                if fr is None:
+                    continue
                 self._last_enq = now
+                self.latest_raw = fr.image
                 if self.skip:
                     self.source.grab_skip(self.skip)
                 self._put_latest(fr)

@@ -85,6 +85,37 @@ class VideoSource:
                 return
             self.index += 1
 
+    def grab(self) -> bool:
+        """Advance one frame without converting it (cheap); pair with retrieve()."""
+        if self.cap is None:
+            return False
+        if self.cap.grab():
+            self.index += 1
+            return True
+        if self.is_file and self.loop:
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            self._t0 = time.time()
+            self.index = 0
+            if self.cap.grab():
+                self.index += 1
+                return True
+            return False
+        if self.is_file:
+            self.ended = True
+        return False
+
+    def retrieve(self) -> Frame | None:
+        """Decode/convert the frame last grabbed."""
+        if self.cap is None:
+            return None
+        ok, img = self.cap.retrieve()
+        if not ok or img is None:
+            return None
+        if self.is_file:
+            pos = (self.index - 1) / self.fps
+            return Frame(img, self._t0 + pos, self.index, pos)
+        return Frame(img, time.time(), self.index)
+
     def read(self) -> Frame | None:
         if self.cap is None:
             return None

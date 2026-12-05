@@ -27,6 +27,7 @@ class CrossingEvent:
 @dataclass
 class _TrackMemory:
     sides: dict[str, int] = field(default_factory=dict)
+    pending: dict[str, tuple[int, int, float, Point]] = field(default_factory=dict)  # id -> (side, count, ts, pt)
     last_pt: Point | None = None
     in_zone: dict[str, bool] = field(default_factory=dict)
     emitted: set[str] = field(default_factory=set)  # 'entry' / 'exit'
@@ -35,11 +36,12 @@ class _TrackMemory:
 
 class EntryExitDetector:
     def __init__(self, lines: list[dict] | None = None, zones: list[dict] | None = None,
-                 hysteresis: float = 0.004, forget_after_s: float = 30.0):
+                 hysteresis: float = 0.004, forget_after_s: float = 30.0, confirm_frames: int = 2):
         self.lines = [Line.from_dict(l) for l in (lines or [])]
         self.zones = [Zone.from_dict(z) for z in (zones or [])]
         self.hyst = hysteresis
         self.forget_after = forget_after_s
+        self.confirm = max(1, confirm_frames)  # samples required on the new side (anti-jitter)
         self.mem: dict[int, _TrackMemory] = {}
 
     @property
@@ -59,28 +61,54 @@ class EntryExitDetector:
             t = ((pt[0] - ln.p1[0]) * vx + (pt[1] - ln.p1[1]) * vy) / (length ** 2)
             s = 1 if d > 0 else -1
             prev = m.sides.get(ln.id)
+            if prev is None:
+                m.sides[ln.id] = s
+                continue
+            if prev == s:
+                m.pending.pop(ln.id, None)
+                continue
+            if not self._confirmed(m, ln.id, s, ts, pt):
+                continue
+            first_ts, first_pt = m.pending.pop(ln.id)[2:]
             m.sides[ln.id] = s
-            if prev is None or prev == s or not (-0.05 <= t <= 1.05):
+            if not (-0.05 <= t <= 1.05):
                 continue
             direction = "forward" if (prev < 0 < s) else "backward"
             etype = "entry" if direction == ln.entry_direction else "exit"
             if ln.mode != "both" and ln.mode != etype:
                 continue
-            ev = self._emit(m, track_id, etype, direction, ln.id, ts, pt)
+            ev = self._emit(m, track_id, etype, direction, ln.id, first_ts, first_pt)
             if ev:
                 events.append(ev)
         for z in self.zones:
             inside = point_in_polygon(pt, z.points)
             prev = m.in_zone.get(z.id)
-            m.in_zone[z.id] = inside
-            if prev is None or prev == inside:
+            key = "zone:" + z.id
+            if prev is None:
+                m.in_zone[z.id] = inside
                 continue
+            if prev == inside:
+                m.pending.pop(key, None)
+                continue
+            if not self._confirmed(m, key, int(inside), ts, pt):
+                continue
+            first_ts, first_pt = m.pending.pop(key)[2:]
+            m.in_zone[z.id] = inside
             etype = "entry" if inside else "exit"
-            ev = self._emit(m, track_id, etype, "in" if inside else "out", z.id, ts, pt)
+            ev = self._emit(m, track_id, etype, "in" if inside else "out", z.id, first_ts, first_pt)
             if ev:
                 events.append(ev)
         m.last_pt, m.last_ts = pt, ts
         return events
+
+    def _confirmed(self, m: _TrackMemory, key: str, side: int, ts: float, pt: Point) -> bool:
+        """A side change counts only after ``confirm`` consecutive samples on the new side."""
+        p = m.pending.get(key)
+        if p is None or p[0] != side:
+            p = (side, 0, ts, pt)
+        p = (side, p[1] + 1, p[2], p[3])
+        m.pending[key] = p
+        return p[1] >= self.confirm
 
     @staticmethod
     def _emit(m: _TrackMemory, tid, etype, direction, src, ts, pt) -> CrossingEvent | None:
