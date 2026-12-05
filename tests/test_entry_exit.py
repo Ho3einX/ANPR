@@ -25,7 +25,7 @@ def test_backward_crossing_is_exit():
 
 def test_entry_direction_can_be_flipped():
     d = EntryExitDetector([{**LINE, "entry_direction": "backward"}])
-    assert run(d, 1, [0.8, 0.3])[0].type == "entry"
+    assert run(d, 1, [0.8, 0.3, 0.25])[0].type == "entry"
 
 
 def test_jitter_on_line_does_not_duplicate():
@@ -38,30 +38,38 @@ def test_jitter_on_line_does_not_duplicate():
 
 def test_crossing_outside_segment_ignored():
     d = EntryExitDetector([LINE])
-    assert run(d, 1, [0.3, 0.7], x=0.97) == []
+    assert run(d, 1, [0.3, 0.7, 0.8], x=0.97) == []
 
 
 def test_mode_entry_only():
     d = EntryExitDetector([{**LINE, "mode": "entry"}])
-    assert run(d, 1, [0.8, 0.2]) == []
-    assert len(run(d, 2, [0.2, 0.8])) == 1
+    assert run(d, 1, [0.8, 0.2, 0.15]) == []
+    assert len(run(d, 2, [0.2, 0.8, 0.85])) == 1
 
 
 def test_zone_in_and_out():
     z = {"id": "Z", "points": [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8]]}
     d = EntryExitDetector(zones=[z])
-    ev = run(d, 3, [0.05, 0.1, 0.3, 0.5, 0.9])
+    ev = run(d, 3, [0.05, 0.1, 0.3, 0.5, 0.9, 0.95])
     assert [e.type for e in ev] == ["entry", "exit"]
 
 
 def test_tracks_are_independent_and_forgettable():
     d = EntryExitDetector([LINE])
-    assert len(run(d, 1, [0.3, 0.7])) == 1
-    assert len(run(d, 2, [0.3, 0.7])) == 1
+    assert len(run(d, 1, [0.3, 0.7, 0.75])) == 1
+    assert len(run(d, 2, [0.3, 0.7, 0.75])) == 1
     d.forget(1)
     assert 1 not in d.mem
     d.gc(now=1000)
     assert d.mem == {}
+
+
+def test_single_sample_jitter_across_line_is_ignored():
+    d = EntryExitDetector([LINE], confirm_frames=2)
+    # box bottom jumps across the line for one frame (occlusion) and back
+    assert run(d, 1, [0.45, 0.47, 0.56, 0.46, 0.44]) == []
+    ev = run(d, 1, [0.56, 0.6, 0.65], t0=1.0)
+    assert [e.type for e in ev] == ["entry"] and ev[0].ts == 1.0  # timestamp of the first sample past the line
 
 
 def test_geometry_helpers():

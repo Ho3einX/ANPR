@@ -25,11 +25,17 @@ class Feed:
         self.jpeg: bytes | None = None
         self.seq = 0
         self.cond = threading.Condition()
-        threading.Thread(target=self._run, daemon=True).start()
+        self.stopped = threading.Event()
+        self._t = threading.Thread(target=self._run, daemon=True)
+        self._t.start()
+
+    def stop(self):
+        self.stopped.set()
+        self._t.join(timeout=5)
 
     def _run(self):
         cap = cv2.VideoCapture(self.path)
-        while True:
+        while not self.stopped.is_set():
             t0 = time.time()
             ok, img = cap.read()
             if not ok:
@@ -43,6 +49,7 @@ class Feed:
                 self.jpeg, self.seq = buf.tobytes(), self.seq + 1
                 self.cond.notify_all()
             time.sleep(max(0.0, 1.0 / self.fps - (time.time() - t0)))
+        cap.release()
 
 
 def make_handler(feed: Feed):
@@ -57,13 +64,15 @@ def make_handler(feed: Feed):
             self.send_response(200)
             self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
             self.end_headers()
-            seq = -1
+            seq = 0  # feed.seq is 0 until the first frame is encoded
             try:
                 while True:
                     with feed.cond:
-                        while feed.seq == seq:
-                            feed.cond.wait()
+                        while feed.seq == seq and not feed.stopped.is_set():
+                            feed.cond.wait(0.5)
                         seq, jpg = feed.seq, feed.jpeg
+                    if feed.stopped.is_set():
+                        break
                     self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %d\r\n\r\n" % len(jpg))
                     self.wfile.write(jpg + b"\r\n")
             except (BrokenPipeError, ConnectionResetError):

@@ -163,3 +163,37 @@ def test_websocket_hello(client):
     with client.websocket_connect("/ws") as ws:
         msg = ws.receive_json()
         assert msg["type"] == "hello" and "cameras" in msg
+
+
+def test_live_http_mjpeg_stream(client, synthetic_video):
+    """Live path: an MJPEG HTTP stream served locally (stands in for an IP camera)."""
+    import threading
+    from http.server import ThreadingHTTPServer
+
+    from serve_test_stream import Feed, make_handler
+
+    path, _ = synthetic_video
+    feed = Feed(str(path), 20, 1280)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(feed))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/video.mjpg"
+    try:
+        cid = client.post("/api/cameras", json={"name": "ipcam", "source_type": "http", "source": url,
+                                                "processing_fps": 5}).json()["id"]
+        client.put(f"/api/cameras/{cid}/zones", json={"lines": [{"id": "L1", "p1": [0.05, 0.5], "p2": [0.95, 0.5]}],
+                                                      "zones": []})
+        client.post(f"/api/cameras/{cid}/start")
+        st = {}
+        for _ in range(150):
+            st = client.get(f"/api/cameras/{cid}/status").json()
+            if st["stats"] and st["stats"]["frames"] >= 10:
+                break
+            time.sleep(0.1)
+        assert st["state"] == "connected" and st["stats"]["frames"] >= 10, st
+        assert st["input_fps"] >= 0 and st["resolution"] == [1280, 720]
+        assert client.get(f"/api/cameras/{cid}/snapshot").status_code == 200
+        assert client.get(f"/api/frame/{cid}").status_code == 200
+        assert client.post(f"/api/cameras/{cid}/disconnect").json()["state"] == "disconnected"
+    finally:
+        feed.stop()
+        srv.shutdown()
