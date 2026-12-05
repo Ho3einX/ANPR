@@ -30,6 +30,7 @@ CONFUSABLE = {
     "G": "6", "6": "G",
     "A": "4", "4": "A",
     "T": "7", "7": "T",
+    "J": "3", "3": "J",  # '3' is often read as 'J' on blurred plates ("13" -> "IJ")
 }
 
 
@@ -130,15 +131,16 @@ def _positional_vote(clean: list[tuple[str, float, float]]):
 
 
 def fix_confusables_to_preferred(text: str, validator: PlateValidator, max_swaps: int = 3) -> str | None:
-    """Return the unique look-alike rewrite of ``text`` that matches a more
-    preferred pattern than ``text`` itself does (fewest swaps first), else None."""
+    """Return the look-alike rewrite of ``text`` that matches the most preferred
+    pattern (lowest rank), using the fewest swaps, provided it is unique and
+    better than what ``text`` already matches. Otherwise None."""
     cur = validator.validate(text)
     limit = cur.rank if cur.valid else len(validator.patterns)
     if limit == 0:
         return None  # already matches the preferred format
     idx = [i for i, ch in enumerate(text) if ch in CONFUSABLE]
+    best: dict[tuple[int, int], set[str]] = {}
     for k in range(1, min(max_swaps, len(idx)) + 1):
-        best_rank, found = None, set()
         for combo in itertools.combinations(idx, k):
             t = list(text)
             for i in combo:
@@ -146,10 +148,8 @@ def fix_confusables_to_preferred(text: str, validator: PlateValidator, max_swaps
             cand = "".join(t)
             vr = validator.validate(cand)
             if vr.valid and vr.rank < limit:
-                if best_rank is None or vr.rank < best_rank:
-                    best_rank, found = vr.rank, {cand}
-                elif vr.rank == best_rank:
-                    found.add(cand)
-        if found:
-            return found.pop() if len(found) == 1 else None
-    return None
+                best.setdefault((vr.rank, k), set()).add(cand)
+    if not best:
+        return None
+    found = best[min(best)]
+    return found.pop() if len(found) == 1 else None

@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import threading
 
+import cv2
 import numpy as np
 
 from ..enhancement.enhance import to_gray
@@ -18,6 +19,8 @@ class OCREngine:
     motorcycle plates) are joined top-to-bottom, left-to-right.
     """
 
+    target_height = 128
+
     def __init__(self, languages: list[str], gpu: bool, allowlist: str | None, model_dir: str | None = None):
         import easyocr  # heavy import, deferred
 
@@ -31,22 +34,19 @@ class OCREngine:
         if img is None or img.size == 0:
             return "", 0.0
         gray = to_gray(img)
-        h0, w0 = gray.shape[:2]
-        if w0 / max(h0, 1) >= 2.6:
-            # single-line plate: it is already localised, so skip CRAFT text detection
-            with self._lock:
-                res = self.reader.recognize(gray, allowlist=self.allowlist, detail=1, decoder="greedy")
-            text = "".join(r[1] for r in res if r[1].strip())
-            if res and text:
-                conf = float(np.mean([r[2] for r in res if r[1].strip()]))
-                if conf >= 0.3:
-                    return text, conf
+        # EasyOCR's text detector (CRAFT) needs characters of a decent pixel size;
+        # small plate crops are upscaled to ~128 px height. Tested on real UK plate
+        # crops this was clearly better than recognising the raw crop without detection.
+        h0 = gray.shape[0]
+        if h0 < self.target_height:
+            f = self.target_height / max(h0, 1)
+            gray = cv2.resize(gray, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC)
         with self._lock:
             res = self.reader.readtext(gray, allowlist=self.allowlist, detail=1,
                                        paragraph=False, decoder="greedy")
         if not res:
             return "", 0.0
-        h = img.shape[0]
+        h = gray.shape[0]
         # drop tiny fragments (bolts, borders) relative to the plate height
         items = []
         for box, text, conf in res:
