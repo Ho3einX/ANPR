@@ -1,0 +1,5 @@
+{
+  "_note": "APPROXIMATE calibration for the Pexels 2103099 test clip, NOT surveyed. Two-lane carriageway, assumed UK lane width 3.65 m (7.3 m both lanes) and an assumed 9 m lane-line cycle (two cycles = 18 m between the image rows). Speeds produced with it are illustrative only; the speed maths itself is verified against exact synthetic ground truth in tests/test_speed.py and tests/test_pipeline.py.",
+  "image_points": [[0.143, 0.951], [0.853, 0.951], [0.816, 0.8375], [0.182, 0.8375]],
+  "world_points": [[0, 0], [7.3, 0], [7.3, 18], [0, 18]]
+}

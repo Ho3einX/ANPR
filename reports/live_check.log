@@ -1,0 +1,74 @@
+connect 2 connecting
+connect 3 connecting
+start 2 True
+start 3 True
+{"t": 15.1, "2": {"state": "connected", "processing": true, "input_fps": 29.49, "processing_fps": 0.0, "dropped_frames": 17, "error": null, "stats": {"frames": 1, "vehicles": 17, "plates_read": 0, "events": 0, "proc_ms": 0.0}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 29.89, "processing_fps": 0.07, "dropped_frames": 16, "error": null, "stats": {"frames": 2, "vehicles": 18, "plates_read": 0, "events": 0, "proc_ms": 8865.5}, "resolution": [1920, 1080]}}
+{"t": 25.1, "2": {"state": "connected", "processing": true, "input_fps": 29.67, "processing_fps": 0.11, "dropped_frames": 34, "error": null, "stats": {"frames": 3, "vehicles": 23, "plates_read": 0, "events": 0, "proc_ms": 9142.0}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 29.84, "processing_fps": 0.07, "dropped_frames": 35, "error": null, "stats": {"frames": 2, "vehicles": 18, "plates_read": 0, "events": 0, "proc_ms": 8865.5}, "resolution": [1920, 1080]}}
+{"t": 35.1, "2": {"state": "connected", "processing": true, "input_fps": 29.43, "processing_fps": 0.22, "dropped_frames": 52, "error": null, "stats": {"frames": 5, "vehicles": 32, "plates_read": 1, "events": 1, "proc_ms": 4597.8}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 29.76, "processing_fps": 0.08, "dropped_frames": 53, "error": null, "stats": {"frames": 3, "vehicles": 22, "plates_read": 0, "events": 0, "proc_ms": 11881.6}, "resolution": [1920, 1080]}}
+{"t": 45.1, "2": {"state": "connected", "processing": true, "input_fps": 29.84, "processing_fps": 0.11, "dropped_frames": 69, "error": null, "stats": {"frames": 7, "vehicles": 39, "plates_read": 1, "events": 2, "proc_ms": 1766.5}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 30.02, "processing_fps": 0.09, "dropped_frames": 72, "error": null, "stats": {"frames": 4, "vehicles": 24, "plates_read": 0, "events": 0, "proc_ms": 10942.6}, "resolution": [1920, 1080]}}
+{"t": 55.1, "2": {"state": "connected", "processing": true, "input_fps": 29.45, "processing_fps": 0.37, "dropped_frames": 87, "error": null, "stats": {"frames": 8, "vehicles": 42, "plates_read": 1, "events": 2, "proc_ms": 3595.0}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 30.94, "processing_fps": 0.11, "dropped_frames": 90, "error": null, "stats": {"frames": 5, "vehicles": 32, "plates_read": 0, "events": 0, "proc_ms": 8922.8}, "resolution": [1920, 1080]}}
+{"t": 65.2, "2": {"state": "connected", "processing": true, "input_fps": 29.73, "processing_fps": 0.16, "dropped_frames": 105, "error": null, "stats": {"frames": 10, "vehicles": 48, "plates_read": 4, "events": 2, "proc_ms": 6092.4}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 30.18, "processing_fps": 0.08, "dropped_frames": 108, "error": null, "stats": {"frames": 6, "vehicles": 34, "plates_read": 0, "events": 0, "proc_ms": 12524.7}, "resolution": [1920, 1080]}}
+{"t": 75.2, "2": {"state": "connected", "processing": true, "input_fps": 29.47, "processing_fps": 0.1, "dropped_frames": 123, "error": null, "stats": {"frames": 11, "vehicles": 52, "plates_read": 5, "events": 2, "proc_ms": 9993.7}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 29.96, "processing_fps": 0.09, "dropped_frames": 127, "error": null, "stats": {"frames": 7, "vehicles": 37, "plates_read": 2, "events": 0, "proc_ms": 11121.1}, "resolution": [1920, 1080]}}
+{"t": 85.2, "2": {"state": "connected", "processing": true, "input_fps": 29.77, "processing_fps": 0.11, "dropped_frames": 142, "error": null, "stats": {"frames": 12, "vehicles": 54, "plates_read": 5, "events": 2, "proc_ms": 9478.8}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 29.91, "processing_fps": 0.19, "dropped_frames": 144, "error": null, "stats": {"frames": 9, "vehicles": 43, "plates_read": 2, "events": 0, "proc_ms": 5295.3}, "resolution": [1920, 1080]}}
+{"t": 95.2, "2": {"state": "connected", "processing": true, "input_fps": 29.4, "processing_fps": 0.14, "dropped_frames": 159, "error": null, "stats": {"frames": 14, "vehicles": 64, "plates_read": 7, "events": 2, "proc_ms": 6993.3}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 29.97, "processing_fps": 0.19, "dropped_frames": 163, "error": null, "stats": {"frames": 9, "vehicles": 43, "plates_read": 2, "events": 0, "proc_ms": 5295.3}, "resolution": [1920, 1080]}}
+{"t": 105.3, "2": {"state": "connected", "processing": true, "input_fps": 29.69, "processing_fps": 0.19, "dropped_frames": 175, "error": null, "stats": {"frames": 17, "vehicles": 71, "plates_read": 8, "events": 3, "proc_ms": 5397.2}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 30.05, "processing_fps": 0.15, "dropped_frames": 180, "error": null, "stats": {"frames": 11, "vehicles": 51, "plates_read": 5, "events": 0, "proc_ms": 6603.9}, "resolution": [1920, 1080]}}
+{"t": 115.3, "2": {"state": "connected", "processing": true, "input_fps": 28.8, "processing_fps": 0.13, "dropped_frames": 193, "error": null, "stats": {"frames": 19, "vehicles": 79, "plates_read": 8, "events": 3, "proc_ms": 7846.4}, "resolution": [1920, 1080]}, "3": {"state": "connected", "processing": true, "input_fps": 30.04, "processing_fps": 0.15, "dropped_frames": 199, "error": null, "stats": {"frames": 11, "vehicles": 51, "plates_read": 5, "events": 0, "proc_ms": 6603.9}, "resolution": [1920, 1080]}}
+{
+  "cameras": [
+    2,
+    3
+  ],
+  "sources": [
+    "http:http://127.0.0.1:8090/video.mjpg",
+    "rtsp:rtsp://127.0.0.1:8554/cam"
+  ],
+  "snapshot_status": {
+    "2": 200,
+    "3": 200
+  },
+  "stream": {
+    "mjpeg_bytes_read": 136926,
+    "mjpeg_has_jpeg": true
+  },
+  "after_stop": {
+    "2": false,
+    "3": false
+  },
+  "after_disconnect": {
+    "2": "disconnected",
+    "3": "disconnected"
+  },
+  "detections_per_camera": {
+    "2": 26,
+    "3": 21
+  },
+  "events_per_camera": {
+    "2": 3,
+    "3": 0
+  },
+  "plates_per_camera": {
+    "2": [
+      "54DMV",
+      "DA",
+      "EY61NBG",
+      "NEIGJ",
+      "HICD",
+      "KH0SZZK1",
+      "LK54DHV",
+      "EY61NBG",
+      "MEK",
+      "L",
+      "W0HVF"
+    ],
+    "3": [
+      "GX15OGJ",
+      "MED",
+      "NK54KGJ",
+      "U",
+      "VOBHHVE",
+      "HACDY",
+      "L0BHVF",
+      "EY61NBG"
+    ]
+  }
+}

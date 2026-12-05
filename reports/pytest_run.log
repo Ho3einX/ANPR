@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ANPR/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ANPR
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 79 items
+
+tests/test_api.py::test_index_and_static PASSED                          [  1%]
+tests/test_api.py::test_camera_crud_and_validation PASSED                [  2%]
+tests/test_api.py::test_zones_calibration_and_measure PASSED             [  3%]
+tests/test_api.py::test_upload_process_records_stats PASSED              [  5%]
+tests/test_api.py::test_upload_rejects_non_video PASSED                  [  6%]
+tests/test_api.py::test_start_stop_connect_disconnect_actions PASSED     [  7%]
+tests/test_api.py::test_bad_live_source_reports_error PASSED             [  8%]
+tests/test_api.py::test_settings_pairs_backup_validate PASSED            [ 10%]
+tests/test_api.py::test_websocket_hello PASSED                           [ 11%]
+tests/test_api.py::test_live_http_mjpeg_stream PASSED                    [ 12%]
+tests/test_db.py::test_schema_auto_init_and_camera_crud PASSED           [ 13%]
+tests/test_db.py::test_settings_kv PASSED                                [ 15%]
+tests/test_db.py::test_entry_exit_pairing_by_plate_and_inside PASSED     [ 16%]
+tests/test_db.py::test_exit_before_plate_known_is_merged_on_finalize PASSED [ 17%]
+tests/test_db.py::test_duplicate_entry_from_id_switch_is_merged PASSED   [ 18%]
+tests/test_db.py::test_unread_plate_stays_flagged PASSED                 [ 20%]
+tests/test_db.py::test_search_filters_and_stats PASSED                   [ 21%]
+tests/test_db.py::test_backup_on_demand_and_retention PASSED             [ 22%]
+tests/test_db.py::test_backup_scheduler_writes_backup PASSED             [ 24%]
+tests/test_db.py::test_dual_camera_matching PASSED                       [ 25%]
+tests/test_enhancement.py::test_sharpness_detects_motion_blur PASSED     [ 26%]
+tests/test_enhancement.py::test_gamma_brightens_and_darkens PASSED       [ 27%]
+tests/test_enhancement.py::test_clahe_increases_local_contrast_on_dark_crop PASSED [ 29%]
+tests/test_enhancement.py::test_night_detection_and_enhancement_brightens PASSED [ 30%]
+tests/test_enhancement.py::test_glare_reduction_reduces_saturated_area PASSED [ 31%]
+tests/test_enhancement.py::test_large_overexposure_is_compressed PASSED  [ 32%]
+tests/test_enhancement.py::test_denoise_reduces_noise PASSED             [ 34%]
+tests/test_enhancement.py::test_enhance_plate_keeps_geometry_and_reports PASSED [ 35%]
+tests/test_enhancement.py::test_enhance_rejects_empty PASSED             [ 36%]
+tests/test_enhancement.py::test_best_frame_selector_prefers_sharp_and_confident PASSED [ 37%]
+tests/test_enhancement.py::test_frame_night_mode_only_for_dark_frames PASSED [ 39%]
+tests/test_entry_exit.py::test_forward_crossing_is_entry PASSED          [ 40%]
+tests/test_entry_exit.py::test_backward_crossing_is_exit PASSED          [ 41%]
+tests/test_entry_exit.py::test_entry_direction_can_be_flipped PASSED     [ 43%]
+tests/test_entry_exit.py::test_jitter_on_line_does_not_duplicate PASSED  [ 44%]
+tests/test_entry_exit.py::test_crossing_outside_segment_ignored PASSED   [ 45%]
+tests/test_entry_exit.py::test_mode_entry_only PASSED                    [ 46%]
+tests/test_entry_exit.py::test_zone_in_and_out PASSED                    [ 48%]
+tests/test_entry_exit.py::test_tracks_are_independent_and_forgettable PASSED [ 49%]
+tests/test_entry_exit.py::test_geometry_helpers PASSED                   [ 50%]
+tests/test_models_real.py::test_singleton_models PASSED                  [ 51%]
+tests/test_models_real.py::test_vehicle_and_plate_detection_and_ocr_on_real_frame PASSED [ 53%]
+tests/test_ocr_voting.py::test_normalize_strips_separators PASSED        [ 54%]
+tests/test_ocr_voting.py::test_validator_patterns_and_rank PASSED        [ 55%]
+tests/test_ocr_voting.py::test_majority_vote_clean PASSED                [ 56%]
+tests/test_ocr_voting.py::test_vote_never_invents_characters PASSED      [ 58%]
+tests/test_ocr_voting.py::test_low_agreement_flags_review PASSED         [ 59%]
+tests/test_ocr_voting.py::test_low_confidence_flags_review PASSED        [ 60%]
+tests/test_ocr_voting.py::test_invalid_format_flags_review PASSED        [ 62%]
+tests/test_ocr_voting.py::test_confusable_fix_only_when_unique_and_audited PASSED [ 63%]
+tests/test_ocr_voting.py::test_confusable_fix_not_applied_when_already_preferred PASSED [ 64%]
+tests/test_ocr_voting.py::test_confusable_fix_ambiguous_returns_none PASSED [ 65%]
+tests/test_ocr_voting.py::test_length_mode_and_longer_reads_aligned PASSED [ 67%]
+tests/test_ocr_voting.py::test_weights_prefer_sharper_reads PASSED       [ 68%]
+tests/test_ocr_voting.py::test_empty_reads PASSED                        [ 69%]
+tests/test_pipeline.py::test_vehicle_driving_away_creates_entry_record_with_plate_and_speed PASSED [ 70%]
+tests/test_pipeline.py::test_uncalibrated_camera_marks_speed_unreliable PASSED [ 72%]
+tests/test_pipeline.py::test_unreadable_plate_is_flagged_not_invented PASSED [ 73%]
+tests/test_pipeline.py::test_no_duplicate_event_while_vehicle_visible PASSED [ 74%]
+tests/test_pipeline.py::test_annotated_frame_is_downscaled PASSED        [ 75%]
+tests/test_speed.py::test_homography_round_trip PASSED                   [ 77%]
+tests/test_speed.py::test_single_camera_exact_speeds[20] PASSED          [ 78%]
+tests/test_speed.py::test_single_camera_exact_speeds[50] PASSED          [ 79%]
+tests/test_speed.py::test_single_camera_exact_speeds[90] PASSED          [ 81%]
+tests/test_speed.py::test_single_camera_exact_speeds[130] PASSED         [ 82%]
+tests/test_speed.py::test_single_camera_with_pixel_noise[30] PASSED      [ 83%]
+tests/test_speed.py::test_single_camera_with_pixel_noise[60] PASSED      [ 84%]
+tests/test_speed.py::test_single_camera_with_pixel_noise[100] PASSED     [ 86%]
+tests/test_speed.py::test_only_samples_inside_measurement_zone_are_used PASSED [ 87%]
+tests/test_speed.py::test_too_short_track_returns_none PASSED            [ 88%]
+tests/test_speed.py::test_uncalibrated_never_reports_kmh PASSED          [ 89%]
+tests/test_speed.py::test_stationary_vehicle_is_low_confidence PASSED    [ 91%]
+tests/test_speed.py::test_degenerate_calibration_rejected PASSED         [ 92%]
+tests/test_speed.py::test_fit_velocity_linear PASSED                     [ 93%]
+tests/test_speed.py::test_dual_camera_speed PASSED                       [ 94%]
+tests/test_tracking.py::test_bytetrack_keeps_ids_for_two_vehicles PASSED [ 96%]
+tests/test_tracking.py::test_bytetrack_survives_short_occlusion PASSED   [ 97%]
+tests/test_tracking.py::test_iou_fallback_tracker PASSED                 [ 98%]
+tests/test_tracking.py::test_iou_matrix PASSED                           [100%]
+
+=============================== warnings summary ===============================
+tests/test_models_real.py::test_vehicle_and_plate_detection_and_ocr_on_real_frame
+  /workspace/ANPR/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/dynamic/modules/rnn.py:162: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+    w_ih = torch.quantize_per_tensor(
+
+tests/test_models_real.py::test_vehicle_and_plate_detection_and_ocr_on_real_frame
+  /workspace/ANPR/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+    super().__init__(loader)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 79 passed, 2 warnings in 19.92s ========================

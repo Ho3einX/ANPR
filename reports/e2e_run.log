@@ -1,0 +1,48 @@
+health: {'ok': True, 'models': {'device': 'cpu', 'vehicle_model': 'yolov8n.pt', 'plate_detector': 'yolo:license-plate-finetune-v1n.pt', 'ocr': 'easyocr'}, 'cameras': []}
+uploaded -> camera 1 in 0.6s
+  t=   0.0s state=connecting progress=None proc_fps=0.0 stats=None
+  t=   2.0s state=connected progress=0.0266 proc_fps=0.0 stats={'frames': 1, 'vehicles': 20, 'plates_read': 0, 'events': 0, 'proc_ms': 0.0}
+  t=   4.0s state=connected progress=0.0266 proc_fps=0.0 stats={'frames': 1, 'vehicles': 20, 'plates_read': 0, 'events': 0, 'proc_ms': 0.0}
+  t=   6.1s state=connected progress=0.0349 proc_fps=0.18 stats={'frames': 2, 'vehicles': 20, 'plates_read': 0, 'events': 0, 'proc_ms': 5324.6}
+  t=  22.1s state=connected progress=0.0764 proc_fps=0.91 stats={'frames': 7, 'vehicles': 21, 'plates_read': 0, 'events': 2, 'proc_ms': 1105.6}
+  t=  38.2s state=connected progress=0.1179 proc_fps=0.17 stats={'frames': 12, 'vehicles': 21, 'plates_read': 0, 'events': 3, 'proc_ms': 5918.1}
+  t=  54.3s state=connected progress=0.1761 proc_fps=0.97 stats={'frames': 19, 'vehicles': 25, 'plates_read': 0, 'events': 5, 'proc_ms': 1974.7}
+  t=  70.3s state=connected progress=0.2342 proc_fps=0.3 stats={'frames': 26, 'vehicles': 30, 'plates_read': 0, 'events': 6, 'proc_ms': 1905.1}
+  t=  86.4s state=connected progress=0.3173 proc_fps=0.67 stats={'frames': 36, 'vehicles': 37, 'plates_read': 1, 'events': 9, 'proc_ms': 1853.1}
+  t= 102.5s state=connected progress=0.392 proc_fps=0.63 stats={'frames': 45, 'vehicles': 39, 'plates_read': 2, 'events': 12, 'proc_ms': 2751.1}
+  t= 118.6s state=connected progress=0.4585 proc_fps=0.43 stats={'frames': 53, 'vehicles': 42, 'plates_read': 4, 'events': 13, 'proc_ms': 1104.2}
+  t= 134.7s state=connected progress=0.5415 proc_fps=0.4 stats={'frames': 63, 'vehicles': 47, 'plates_read': 5, 'events': 16, 'proc_ms': 2502.9}
+  t= 150.8s state=connected progress=0.5997 proc_fps=0.32 stats={'frames': 70, 'vehicles': 48, 'plates_read': 6, 'events': 18, 'proc_ms': 3072.7}
+  t= 166.8s state=connected progress=0.6744 proc_fps=0.88 stats={'frames': 78, 'vehicles': 50, 'plates_read': 9, 'events': 18, 'proc_ms': 1246.7}
+  t= 182.9s state=connected progress=0.7243 proc_fps=0.43 stats={'frames': 85, 'vehicles': 53, 'plates_read': 10, 'events': 20, 'proc_ms': 793.3}
+  t= 199.0s state=connected progress=0.8073 proc_fps=0.4 stats={'frames': 95, 'vehicles': 63, 'plates_read': 11, 'events': 20, 'proc_ms': 1604.5}
+  t= 215.1s state=connected progress=0.8654 proc_fps=0.3 stats={'frames': 102, 'vehicles': 66, 'plates_read': 11, 'events': 20, 'proc_ms': 3360.3}
+  t= 231.2s state=connected progress=0.8987 proc_fps=0.21 stats={'frames': 106, 'vehicles': 70, 'plates_read': 13, 'events': 22, 'proc_ms': 4743.7}
+  t= 247.3s state=connected progress=0.9568 proc_fps=0.4 stats={'frames': 113, 'vehicles': 72, 'plates_read': 13, 'events': 24, 'proc_ms': 2507.9}
+  t= 263.4s state=connected progress=0.9983 proc_fps=0.65 stats={'frames': 121, 'vehicles': 73, 'plates_read': 19, 'events': 27, 'proc_ms': 1011.3}
+
+==== E2E SUMMARY ====
+processing time: 265.4s, final state: finished
+vehicle tracks stored: 51; with OCR text: 19; validated (no review): 1
+  track   33 car        plate=D4V        conf=0.15 review=True reasons=low_confidence,invalid_format
+  track   35 car        plate=L          conf=0.31 review=True reasons=low_agreement,low_confidence,invalid_format
+  track   76 car        plate=H          conf=0.03 review=True reasons=low_agreement,low_confidence,invalid_format
+  track  112 car        plate=EF10DZT    conf=0.60 review=False reasons=confusable_fix
+  track   11 truck      plate=BC65USJ    conf=0.41 review=True reasons=confusable_fix,low_agreement,low_confidence
+  track   70 car        plate=M          conf=0.38 review=True reasons=low_confidence,invalid_format
+  track   56 car        plate=LOBHVF     conf=0.19 review=True reasons=low_agreement,low_confidence,invalid_format
+  track   46 car        plate=HNIS       conf=0.10 review=True reasons=low_agreement,low_confidence,invalid_format,length_disagreement
+  track   16 car        plate=E6LNBG     conf=0.25 review=True reasons=low_confidence
+  track   17 car        plate=E0ZHY      conf=0.48 review=True reasons=low_confidence
+  track   10 car        plate=OR07FKO    conf=0.25 review=True reasons=low_confidence
+  track    8 car        plate=L          conf=0.43 review=True reasons=low_confidence,invalid_format
+  track   52 car        plate=L          conf=0.08 review=True reasons=low_confidence,invalid_format
+  track    1 car        plate=1550       conf=0.08 review=True reasons=low_agreement,low_confidence,invalid_format,length_disagreement
+  track   22 car        plate=BA         conf=0.11 review=True reasons=low_confidence,invalid_format
+  track   13 car        plate=1MRVCV     conf=0.53 review=True reasons=confusable_fix,low_agreement,low_confidence
+  track    6 car        plate=GX15OGJ    conf=0.51 review=True reasons=confusable_fix,low_confidence
+  track    5 car        plate=MV51NSU    conf=0.13 review=True reasons=confusable_fix,low_agreement,low_confidence
+  track    2 car        plate=NA13NRU    conf=0.55 review=True reasons=confusable_fix,low_confidence
+events: 27 (entries=16, exits=11)
+speed rows: 16; calibrated reliable: 16
+report: reports/e2e_pexels_2103099.json; frames: reports/frames
